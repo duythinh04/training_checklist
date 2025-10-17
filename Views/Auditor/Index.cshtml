@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Bảng điều khiển - Người kiểm tra";
+}
+
+<h3 class="mt-3">Người kiểm tra</h3>
+<div class="list-group mt-3">
+    <a class="list-group-item list-group-item-action" asp-controller="Checklist" asp-action="Create">Làm checklist</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Question" asp-action="Index">Quản lý câu hỏi</a>
+    <a class="list-group-item list-group-item-action" asp-controller="History" asp-action="Index">Lịch sử</a>
+    <!--<a class="list-group-item list-group-item-action" asp-controller="RepeatedIssues" asp-action="Index">Danh sách cửa hàng mắc lỗi lặp</a> -->
+    <a class="list-group-item list-group-item-action text-danger" asp-controller="Auth" asp-action="Logout">Đăng xuất</a>
+    
+</div>
+
+
+

@@ -1,0 +1,65 @@
+@model training_checklist.ViewModels.Checklists.ChecklistCreateViewModel
+@{
+    ViewData["Title"] = "Làm checklist";
+}
+
+<h3 class="mt-3">Làm checklist</h3>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Cửa hàng</label>
+        <select asp-for="StoreId" class="form-select">
+            <option value="">-- Chọn cửa hàng --</option>
+            @foreach (var s in (IEnumerable<training_checklist.Models.Store>)ViewBag.Stores)
+            {
+                <option value="@s.Id">@s.Name (@s.Code)</option>
+            }
+        </select>
+        <span asp-validation-for="StoreId" class="text-danger"></span>
+    </div>
+
+    <div class="mt-4">
+        @for (var i = 0; i < Model.Questions.Count; i++)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <input type="hidden" asp-for="Questions[i].QuestionId" />
+                    <div class="fw-bold">@Model.Questions[i].QuestionText</div>
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="Questions[i].IsPass" value="true" checked />
+                            <label class="form-check-label">Đạt</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" asp-for="Questions[i].IsPass" value="false" />
+                            <label class="form-check-label">Không đạt</label>
+                        </div>
+                    </div>
+                    <div class="mt-2 reason" data-index="@i" style="display:none">
+                        <textarea class="form-control" asp-for="Questions[i].Reason" placeholder="Lý do"></textarea>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Hoàn tất & Gửi cho cửa hàng</button>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.querySelectorAll('input[type=radio]').forEach(r => {
+            r.addEventListener('change', () => {
+                const m = r.name.match(/Questions\[(\d+)\]\.IsPass/);
+                if (!m) return;
+                const idx = m[1];
+                const group = document.getElementsByName(r.name);
+                const checked = Array.from(group).find(x => x.checked);
+                const show = checked && checked.value === 'false';
+                document.querySelectorAll(`.reason[data-index="${idx}"]`).forEach(el => el.style.display = show ? '' : 'none');
+            });
+        });
+    </script>
+}
+
+

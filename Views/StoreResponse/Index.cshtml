@@ -1,0 +1,38 @@
+@model IEnumerable<training_checklist.Models.Checklist>
+@{
+    ViewData["Title"] = "Phản hồi checklist";
+}
+
+<h3 class="mt-3">Phản hồi checklist</h3>
+<a asp-controller="StorePortal" asp-action="Index" class="btn btn-secondary mt-2">
+    ← Quay về trang chủ
+</a>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Cửa hàng</th>
+            <th>Ngày tạo</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>#@c.Id</td>
+                <td>@c.StoreId</td>
+                <td>@c.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@c.Status</td>
+                <td>
+                    <a class="btn btn-sm btn-primary" asp-action="Edit" asp-route-id="@c.Id">Nhập phản hồi</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+
+
+

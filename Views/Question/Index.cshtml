@@ -1,0 +1,40 @@
+@model IEnumerable<training_checklist.Models.Question>
+@{
+    ViewData["Title"] = "Quản lý câu hỏi";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <h3>Quản lý câu hỏi</h3>
+    <a class="btn btn-primary" asp-action="Create">Thêm câu hỏi</a>
+</div>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nội dung</th>
+            <th>Đang dùng</th>
+            <th style="width:160px"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var q in Model)
+        {
+            <tr>
+                <td>@q.Id</td>
+                <td>@q.Text</td>
+                <td>@(q.IsActive ? "Có" : "Không")</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@q.Id">Sửa</a>
+                    <form asp-action="Delete" asp-route-id="@q.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa câu hỏi?');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    
+</table>
+
+
+
