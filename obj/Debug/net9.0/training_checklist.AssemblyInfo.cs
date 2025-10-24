@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("training_checklist")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+89b8b7668da1bf63b6ac323fe8ea3bdc0920dc75")]
 [assembly: System.Reflection.AssemblyProductAttribute("training_checklist")]
 [assembly: System.Reflection.AssemblyTitleAttribute("training_checklist")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
